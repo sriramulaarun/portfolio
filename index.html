@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriramula Arun | AI Developer, Cybersecurity Enthusiast & Full-Stack Developer</title>
+    <meta name="description" content="Portfolio of Sriramula Arun, B.Tech Computer Science student, AI Developer, Cybersecurity Enthusiast, and Full-Stack Developer. Featuring futuristic 3D WebGL interfaces.">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- GSAP + ScrollTrigger for Cinematic Transitions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Three.js for 3D Cyber Globe & Drone -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- 1. Retro Scanline and Digital Overlay Grid -->
+    <div class="scanlines"></div>
+    <div class="background-grid"></div>
+    <div class="background-vignette"></div>
+
+    <!-- Background Canvases -->
+    <canvas id="particle-canvas"></canvas>
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Custom Cursor Reticles -->
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+    <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+    <!-- 2. Preloader / Boot Sequence Terminal -->
+    <div id="preloader">
+        <div class="loader-container">
+            <div class="loader-title">
+                <span>ARUN_SYS_v3.01</span>
+                <span id="loader-percent">00%</span>
+            </div>
+            <div class="boot-terminal" id="boot-terminal">
+                <!-- Javascript will inject line boot statements here -->
+            </div>
+            <div class="loader-bar-bg">
+                <div class="loader-bar-fill" id="loader-fill"></div>
+            </div>
+            <div class="loader-status">
+                <span>SECTOR: SECURE [TLS_1.3]</span>
+                <span>STATUS: INITIALIZING...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Navigation Header -->
+    <header>
+        <a href="#hero" class="nav-logo hover-target">
+            <span>S_ARUN</span>
+            <div class="logo-blink"></div>
+        </a>
+        
+        <nav id="nav-menu">
+            <a href="#hero" class="nav-link active hover-target">[ HOME ]</a>
+            <a href="#about" class="nav-link hover-target">[ ABOUT ]</a>
+            <a href="#skills" class="nav-link hover-target">[ SKILLS ]</a>
+            <a href="#projects" class="nav-link hover-target">[ PROJECTS ]</a>
+            <a href="#certs" class="nav-link hover-target">[ TIMELINE ]</a>
+            <a href="#contact" class="nav-link hover-target">[ TERMINAL ]</a>
+        </nav>
+
+        <div class="nav-controls">
+            <!-- Audio UI Blips Toggle -->
+            <button class="hud-btn-toggle hover-target" id="sound-toggle" title="Toggle audio interface synthesis">
+                <i class="fa-solid fa-volume-xmark"></i> AUD: OFF
+            </button>
+            <!-- Matrix code overlay toggle -->
+            <button class="hud-btn-toggle hover-target" id="matrix-toggle" title="Toggle background digital matrix code">
+                <i class="fa-solid fa-code"></i> MATRIX: OFF
+            </button>
+        </div>
+
+        <button class="menu-toggle hover-target" id="mobile-menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- 4. Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle"></i> CORE STATUS: ONLINE [v3.0.1]
+            </div>
+            <h1 class="hero-title glitch-text" data-text="Hi, I'm Arun">Hi, I'm <span class="hero-name">Arun</span></h1>
+            
+            <div class="hero-subtitle-container">
+                <span class="hero-subtitle" id="typed-subtitle"></span>
+            </div>
+
+            <p class="hero-desc">
+                Building intelligent AI systems, secure web applications, and innovative digital solutions. Fusing advanced neural algorithms with zero-trust cyber defense.
+            </p>
+
+            <!-- Tech status dashboard items -->
+            <div class="hud-details-grid">
+                <div class="hud-detail-box">
+                    <div class="hud-label">COGNITIVE CORE</div>
+                    <div class="hud-value">MAX_AI v2.0</div>
+                </div>
+                <div class="hud-detail-box">
+                    <div class="hud-label">THREAT DETECTION</div>
+                    <div class="hud-value" style="color: var(--neon-green);">ZERO DANGER</div>
+                </div>
+                <div class="hud-detail-box">
+                    <div class="hud-label">SYS PROTOCOL</div>
+                    <div class="hud-value">SECURE_FULLSTACK</div>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#projects" class="cyber-btn btn-filled hover-target"><i class="fa-solid fa-diagram-project"></i> VIEW PROJECTS</a>
+                <a href="#" class="cyber-btn hover-target" id="resume-download-btn"><i class="fa-solid fa-file-arrow-down"></i> DOWNLOAD RESUME</a>
+                <a href="#contact" class="cyber-btn purple-btn hover-target"><i class="fa-solid fa-terminal"></i> CONTACT ME</a>
+            </div>
+        </div>
+
+        <!-- 3D Drone Container -->
+        <div class="hero-visual">
+            <div class="hud-ring-backdrop"></div>
+            <div id="robot-canvas-container"></div>
+        </div>
+    </section>
+
+    <!-- 5. About Section -->
+    <section id="about">
+        <div class="section-header">
+            <div class="section-subtitle">BIOLOGICAL OVERVIEW</div>
+            <h2 class="section-title">DIAGNOSTIC DATA</h2>
+            <div class="section-decor"></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="cyber-panel">
+                    <div class="cyber-panel-decorations">ABOUT // 01</div>
+                    <h3 class="glitch-text" data-text="PROFILE SUMMARY" style="font-size: 20px; margin-bottom: 15px; color: var(--neon-blue);">PROFILE SUMMARY</h3>
+                    <p class="profile-p">
+                        Motivated B.Tech Computer Science student passionate about Artificial Intelligence, Cybersecurity, and Software Development. Experienced in developing full-stack applications, AI-powered systems, and secure backend solutions. Seeking opportunities to create innovative technologies and solve real-world problems.
+                    </p>
+                    <div class="objective-box">
+                        <strong>DEVELOPMENT PARADIGM:</strong> Constructing seamless full-stack web applications integrated with local/cloud AI large language models, structured security audits, and automated DevOps configurations.
+                    </div>
+                </div>
+
+                <div class="about-metrics">
+                    <div class="cyber-panel metric-panel">
+                        <div class="metric-num" data-val="18">0+</div>
+                        <div class="metric-label">TOTAL SYSTEMS BUILT</div>
+                    </div>
+                    <div class="cyber-panel metric-panel purple-border">
+                        <div class="metric-num" data-val="300">0+</div>
+                        <div class="metric-label">SECURE LOGS AND HOURS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestones and Academics / Experience -->
+            <div class="cyber-panel purple-border">
+                <div class="cyber-panel-decorations">HIST_LOGS // 02</div>
+                <h3 class="glitch-text" data-text="EXPERIENCE & TIMELINE" style="font-size: 20px; margin-bottom: 25px; color: var(--neon-purple);">EXPERIENCE & TIMELINE</h3>
+                
+                <div class="timeline-container">
+                    <!-- Internship -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">MAY 2025 – JUNE 2025</div>
+                        <div class="timeline-title">Web Development Intern</div>
+                        <div class="timeline-inst" style="color: var(--neon-blue);">COGNIFYZ TECHNOLOGIES</div>
+                        <p class="timeline-desc">Focussed on full-stack web engineering. Built front-end components and back-end logic grids. Gained real-world project development experience, collaborative version control management, and agile problem solving.</p>
+                    </div>
+                    <!-- Education -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">2023 - PRESENT</div>
+                        <div class="timeline-title">B.Tech - Computer Science Engineering</div>
+                        <div class="timeline-inst">UNIVERSITY ACADEMY CORE</div>
+                        <p class="timeline-desc">Specialized in computational architectures, database nodes, networking systems, artificial intelligence modules, and software engineering metrics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Skills Dashboard -->
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-subtitle">OPERATIONAL MATRIX</div>
+            <h2 class="section-title">SKILLS & PROTOCOLS</h2>
+            <div class="section-decor"></div>
+        </div>
+
+        <div class="skills-grid">
+            <!-- Programming -->
+            <div class="skill-card hover-target" data-percent="90">
+                <div class="cyber-panel skill-card-inner">
+                    <div class="cyber-panel-decorations">LANG // 01</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-laptop-code skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">PROGRAMMING</h3>
+                    <div class="skill-meta">Python, Java, C, JavaScript</div>
+                    <span class="skill-percent">90%</span>
+                </div>
+            </div>
+
+            <!-- Web Development -->
+            <div class="skill-card hover-target" data-percent="88">
+                <div class="cyber-panel skill-card-inner purple-border" data-percent="88">
+                    <div class="cyber-panel-decorations">WEB.DEV // 02</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-globe skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">WEB DEVELOPMENT</h3>
+                    <div class="skill-meta">HTML5, CSS3, Flask, REST APIs</div>
+                    <span class="skill-percent">88%</span>
+                </div>
+            </div>
+
+            <!-- Database -->
+            <div class="skill-card hover-target" data-percent="85">
+                <div class="cyber-panel skill-card-inner" data-percent="85">
+                    <div class="cyber-panel-decorations">DB.ENGINE // 03</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-database skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">DATABASE</h3>
+                    <div class="skill-meta">SQLite, MySQL, Firebase</div>
+                    <span class="skill-percent">85%</span>
+                </div>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="skill-card hover-target" data-percent="85">
+                <div class="cyber-panel skill-card-inner purple-border" data-percent="85">
+                    <div class="cyber-panel-decorations">SEC.OPS // 04</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-shield-halved skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">CYBERSECURITY</h3>
+                    <div class="skill-meta">Ethical Hacking, Network Security, Pen Testing</div>
+                    <span class="skill-percent">85%</span>
+                </div>
+            </div>
+
+            <!-- AI & Automation -->
+            <div class="skill-card hover-target" data-percent="92">
+                <div class="cyber-panel skill-card-inner" data-percent="92">
+                    <div class="cyber-panel-decorations">AI.COGN // 05</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-brain skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">AI & AUTOMATION</h3>
+                    <div class="skill-meta">Gemini AI, ChatGPT, Automation Systems</div>
+                    <span class="skill-percent">92%</span>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="skill-card hover-target" data-percent="90">
+                <div class="cyber-panel skill-card-inner purple-border" data-percent="90">
+                    <div class="cyber-panel-decorations">TOOLS // 06</div>
+                    <div class="skill-icon-container">
+                        <svg class="skill-progress-svg">
+                            <circle class="skill-progress-bg" cx="40" cy="40" r="35"></circle>
+                            <circle class="skill-progress-fill" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <i class="fa-solid fa-screwdriver-wrench skill-icon"></i>
+                    </div>
+                    <h3 class="skill-title">TOOLS & IDEs</h3>
+                    <div class="skill-meta">Git, GitHub, Android Studio</div>
+                    <span class="skill-percent">90%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-subtitle">PRODUCT DEPLOYMENTS</div>
+            <h2 class="section-title">ACTIVE SCHEMATICS</h2>
+            <div class="section-decor"></div>
+        </div>
+
+        <!-- Featured Project Section spotlight banner -->
+        <div class="cyber-panel featured-project-spotlight hover-target" style="margin-bottom: 50px;">
+            <div class="cyber-panel-decorations">SPOTLIGHT // PRIORITY_NODE</div>
+            <div class="featured-grid">
+                <div class="featured-preview">
+                    <div class="project-hologram"></div>
+                    <canvas class="project-canvas-overlay" data-effect="ai" style="width: 100%; height: 100%;"></canvas>
+                    <span class="featured-badge"><i class="fa-solid fa-star"></i> FEATURED CORE</span>
+                </div>
+                <div class="featured-info">
+                    <span class="project-num">FEATURED // PROJECT_MAX</span>
+                    <h3 class="project-name" style="font-size: 28px; color: var(--text-white); margin-bottom: 10px;">MAX AI – Advanced AI Assistant</h3>
+                    <div class="project-tech-badges" style="position: static; margin-bottom: 15px;">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Gemini AI</span>
+                    </div>
+                    <p class="project-desc" style="font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+                        A next-generation AI-powered virtual assistant featuring conversational intelligence, automation capabilities, productivity tools, and a modern dashboard interface.
+                    </p>
+                    <ul class="featured-highlights-list" style="list-style: none; padding-left: 0; margin-bottom: 25px; font-family: var(--font-mono); font-size: 12px; color: var(--neon-blue);">
+                        <li><i class="fa-solid fa-circle-check"></i> AI-powered natural conversations</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Smart automation routines</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Modern, premium interactive dashboard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Modular productivity extensions</li>
+                    </ul>
+                    <div class="project-links" style="margin-top: 0;">
+                        <button class="cyber-btn btn-filled hover-target open-details-btn" data-project="max-ai"><i class="fa-solid fa-expand"></i> SCHEMATIC SPECIFICATIONS</button>
+                        <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1: MAX AI Assistant (Grid Card representation) -->
+            <div class="cyber-panel project-card hover-target">
+                <div class="cyber-panel-decorations">NODE // 01</div>
+                <div>
+                    <div class="project-preview">
+                        <div class="project-hologram"></div>
+                        <canvas class="project-canvas-overlay" data-effect="ai"></canvas>
+                        <div class="project-tech-badges">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Flask</span>
+                            <span class="tech-badge">Gemini AI</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-num">PROJECT_PROT // AI_MAX</span>
+                        <h3 class="project-name">MAX AI Assistant</h3>
+                        <p class="project-desc">
+                            A next-generation AI virtual assistant featuring conversational intelligence, automation capabilities, productivity tools, and modern dashboard.
+                        </p>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button class="cyber-btn project-btn btn-filled hover-target open-details-btn" data-project="max-ai"><i class="fa-solid fa-expand"></i> VIEW DETAILS</button>
+                    <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn project-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                </div>
+            </div>
+
+            <!-- Project 2: Community Hub -->
+            <div class="cyber-panel project-card hover-target purple-border">
+                <div class="cyber-panel-decorations">NODE // 02</div>
+                <div>
+                    <div class="project-preview">
+                        <div class="project-hologram"></div>
+                        <canvas class="project-canvas-overlay" data-effect="coupon"></canvas>
+                        <div class="project-tech-badges">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            <span class="tech-badge">JS / SQL</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-num">PROJECT_PROT // COMM_HUB</span>
+                        <h3 class="project-name">Community Hub</h3>
+                        <p class="project-desc">
+                            A local problem reporting and resolution engine allowing citizens to log civic issues, coordinate resources, and track municipal repairs.
+                        </p>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button class="cyber-btn project-btn btn-filled hover-target open-details-btn" data-project="comm-hub"><i class="fa-solid fa-expand"></i> VIEW DETAILS</button>
+                    <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn project-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                </div>
+            </div>
+
+            <!-- Project 3: College Timetable Management System -->
+            <div class="cyber-panel project-card hover-target">
+                <div class="cyber-panel-decorations">NODE // 03</div>
+                <div>
+                    <div class="project-preview">
+                        <div class="project-hologram"></div>
+                        <canvas class="project-canvas-overlay" data-effect="timetable"></canvas>
+                        <div class="project-tech-badges">
+                            <span class="tech-badge">Java</span>
+                            <span class="tech-badge">MySQL</span>
+                            <span class="tech-badge">GridEngine</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-num">PROJECT_PROT // GRID_TIME</span>
+                        <h3 class="project-name">Timetable Manager</h3>
+                        <p class="project-desc">
+                            An automated schedule generator that handles multiple university cohorts, resolves schedule collisions, and distributes rooms.
+                        </p>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button class="cyber-btn project-btn btn-filled hover-target open-details-btn" data-project="timetable"><i class="fa-solid fa-expand"></i> VIEW DETAILS</button>
+                    <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn project-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                </div>
+            </div>
+
+            <!-- Project 4: Student Attendance Management System -->
+            <div class="cyber-panel project-card hover-target purple-border">
+                <div class="cyber-panel-decorations">NODE // 04</div>
+                <div>
+                    <div class="project-preview">
+                        <div class="project-hologram"></div>
+                        <canvas class="project-canvas-overlay" data-effect="attendance"></canvas>
+                        <div class="project-tech-badges">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">OpenCV</span>
+                            <span class="tech-badge">SecStorage</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-num">PROJECT_PROT // ATTEND_SYS</span>
+                        <h3 class="project-name">Attendance Scanner</h3>
+                        <p class="project-desc">
+                            A secure facial-recognition-driven monitoring hub that processes student log-ins, maps credentials instantly, and reports encrypted logs.
+                        </p>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button class="cyber-btn project-btn btn-filled hover-target open-details-btn" data-project="attendance"><i class="fa-solid fa-expand"></i> VIEW DETAILS</button>
+                    <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn project-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                </div>
+            </div>
+
+            <!-- Project 5: College ID Card Generator System -->
+            <div class="cyber-panel project-card hover-target">
+                <div class="cyber-panel-decorations">NODE // 05</div>
+                <div>
+                    <div class="project-preview">
+                        <div class="project-hologram"></div>
+                        <canvas class="project-canvas-overlay" data-effect="card"></canvas>
+                        <div class="project-tech-badges">
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">JS Canvas</span>
+                            <span class="tech-badge">PDF_Pack</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-num">PROJECT_PROT // IDENT_GEN</span>
+                        <h3 class="project-name">ID Card Generator</h3>
+                        <p class="project-desc">
+                            An automated dynamic credential rendering platform that produces secure physical/digital college ID templates complete with barcode grids.
+                        </p>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <button class="cyber-btn project-btn btn-filled hover-target open-details-btn" data-project="id-gen"><i class="fa-solid fa-expand"></i> VIEW DETAILS</button>
+                    <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-btn project-btn purple-btn hover-target"><i class="fa-brands fa-github"></i> VIEW_SRC</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Certifications & Threat Map Globe -->
+    <section id="certs">
+        <div class="section-header">
+            <div class="section-subtitle">VERIFIED CREDENTIALS</div>
+            <h2 class="section-title">CERTIFICATIONS & TRAININGS</h2>
+            <div class="section-decor"></div>
+        </div>
+
+        <div id="certs-globe">
+            <div class="certs-list">
+                <!-- Cert 1 -->
+                <div class="cyber-panel cert-item hover-target">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>Cyber Defend Bootcamp – Ethical Hacking</h4>
+                        <p>SEC_ID // CDF-2024-884</p>
+                    </div>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="cyber-panel cert-item purple-border hover-target">
+                    <div class="cert-icon" style="border-color: rgba(189, 0, 255, 0.3); background: rgba(189, 0, 255, 0.05);">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>AI Tools Workshop – be10x</h4>
+                        <p>SEC_ID // AIW-2025-091</p>
+                    </div>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="cyber-panel cert-item hover-target">
+                    <div class="cert-icon">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>Python Programming BoostCamp</h4>
+                        <p>SEC_ID // PYB-2024-345</p>
+                    </div>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="cyber-panel cert-item purple-border hover-target">
+                    <div class="cert-icon" style="border-color: rgba(189, 0, 255, 0.3); background: rgba(189, 0, 255, 0.05);">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>Generative AI for Software Developers</h4>
+                        <p>SEC_ID // GENAI-2025-709</p>
+                    </div>
+                </div>
+
+                <!-- Cert 5 -->
+                <div class="cyber-panel cert-item hover-target">
+                    <div class="cert-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>Introduction to Software Engineering</h4>
+                        <p>SEC_ID // SWE-2024-211</p>
+                    </div>
+                </div>
+
+                <!-- Cert 6 -->
+                <div class="cyber-panel cert-item purple-border hover-target">
+                    <div class="cert-icon" style="border-color: rgba(189, 0, 255, 0.3); background: rgba(189, 0, 255, 0.05);">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div class="cert-info">
+                        <h4>Claude Code: Software Engineering with Generative AI Agents</h4>
+                        <p>SEC_ID // CCODE-2026-004</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Globe Visual Container -->
+            <div class="globe-visual">
+                <div class="globe-readout" id="globe-readout">
+                    NODE: IN_NODE_889<br>
+                    PORT: 443 [TLS_SECURE]<br>
+                    LATENCY: 14ms<br>
+                    THREAT: DORMANT
+                </div>
+                <div id="globe-canvas-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Contact Shell (Terminal HUD) -->
+    <section id="contact">
+        <div class="section-header">
+            <div class="section-subtitle">COMMUNICATION LINK</div>
+            <h2 class="section-title">COMMAND LINE INTERFACE</h2>
+            <div class="section-decor"></div>
+        </div>
+
+        <!-- CLI Box -->
+        <div class="cyber-panel terminal-card">
+            <div class="terminal-header">
+                <div class="terminal-controls">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-title-text">GUEST@ARUN_SYS_SHELL:~</div>
+                <div class="terminal-clock" id="terminal-clock">16:51:20</div>
+            </div>
+            
+            <div class="terminal-body">
+                <div class="terminal-line">
+                    <span class="terminal-prompt">arun_sys@guest:~$</span> cat banner.txt
+                </div>
+                <div class="terminal-line" style="color: var(--text-white); text-shadow: var(--glow-blue); font-size: 12px; line-height: 1.2;">
+===================================================<br>
+  CYBERNETIC COMMUNICATIONS INTERACTIVE TERMINAL<br>
+===================================================<br>
+Enter your credentials and packets to transmit to Arun's secure inbox.<br>
+PH: +91 8309174316 | ADDR: SEC_IND_NODE
+                </div>
+
+                <!-- Terminal Form -->
+                <form id="terminal-form">
+                    <div class="terminal-input-row">
+                        <span class="terminal-prompt">Guest_Identity@Host:~$</span>
+                        <input type="text" id="visitor-name" class="terminal-input hover-target" placeholder="[ ENTER FULL NAME ]" required>
+                    </div>
+                    <div class="terminal-input-row">
+                        <span class="terminal-prompt">Return_Address@IP:~$</span>
+                        <input type="email" id="visitor-email" class="terminal-input hover-target" placeholder="[ ENTER VALID EMAIL ADDRESS ]" required>
+                    </div>
+                    <div class="terminal-line" style="margin-top: 15px;">
+                        <span class="terminal-prompt">Payload_Data@Buffer:~$</span>
+                        <textarea id="visitor-msg" class="terminal-textarea hover-target" placeholder="[ ENTER PACKET PAYLOAD DATA - MESSAGE ]" required></textarea>
+                    </div>
+
+                    <button type="submit" class="cyber-btn terminal-btn hover-target"><i class="fa-solid fa-paper-plane"></i> TRANSMIT_PACKET</button>
+                </form>
+
+                <div class="terminal-log" id="terminal-output-logs">
+                    <!-- Dynamic transmission reports go here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Connections -->
+        <div class="socials-hud">
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/sriramula-arun-5a543023a" target="_blank" class="cyber-panel social-hud-card hover-target">
+                <div class="cyber-panel-decorations">LINK // 01</div>
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span class="social-hud-label">LINKEDIN</span>
+            </a>
+            <!-- GitHub -->
+            <a href="https://github.com/sriramulaarun" target="_blank" class="cyber-panel social-hud-card hover-target purple-border">
+                <div class="cyber-panel-decorations">LINK // 02</div>
+                <i class="fa-brands fa-github"></i>
+                <span class="social-hud-label">GITHUB</span>
+            </a>
+            <!-- YouTube (H4CKER COMMUNITY) -->
+            <a href="https://youtube.com" target="_blank" class="cyber-panel social-hud-card hover-target">
+                <div class="cyber-panel-decorations">LINK // 03</div>
+                <i class="fa-brands fa-youtube"></i>
+                <span class="social-hud-label">YOUTUBE</span>
+            </a>
+            <!-- Email -->
+            <a href="mailto:sriramulaarun249@gmail.com" class="cyber-panel social-hud-card hover-target purple-border">
+                <div class="cyber-panel-decorations">LINK // 04</div>
+                <i class="fa-solid fa-envelope"></i>
+                <span class="social-hud-label">EMAIL DIRECT</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 10. Footer Dashboard -->
+    <footer>
+        <div class="footer-copy">
+            &copy; 2026 SRIRAMULA ARUN. SHELL SECURITY SYSTEM v3.01. ALL RIGHTS RESERVED.
+        </div>
+        <div class="footer-stats">
+            <div class="footer-stat">SYS_TEMP: <span>36.2 &deg;C</span></div>
+            <div class="footer-stat">COGNITIVE_MEM: <span>14.4 GB</span></div>
+            <div class="footer-stat">NET_THREAT: <span>SECURE</span></div>
+        </div>
+    </footer>
+
+    <!-- Project Details Overlay Modal (Popup) -->
+    <div id="project-modal" class="project-modal-overlay">
+        <div class="cyber-panel modal-content purple-border">
+            <button class="modal-close hover-target" id="modal-close-btn" title="Terminate view overlay">&times;</button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Javascript will inject dynamic popup details here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive script definitions -->
+    <script src="script.js"></script>
+    <script src="3d-scenes.js"></script>
+</body>
+</html>
